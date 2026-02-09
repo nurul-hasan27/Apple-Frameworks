@@ -16,7 +16,7 @@ struct FrameworkDetailView: View {
     
     var body: some View {
         VStack {
-            XDismissButton(isShowingDetailView: $isShowingDetailView)
+//            XDismissButton(isShowingDetailView: $isShowingDetailView)
             
             Spacer()
             
@@ -49,6 +49,6 @@ struct FrameworkDetailView: View {
 struct FrameworkDetailView_Previews: PreviewProvider {
     static var previews: some View {
         FrameworkDetailView(framework: MockData.sampleFramework, isShowingDetailView: .constant(false))
-            .preferredColorScheme(.light)
+            .preferredColorScheme(.dark)
     }
 }
