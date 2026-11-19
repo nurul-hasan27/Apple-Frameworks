@@ -14,16 +14,26 @@ struct FrameworkGridView: View {
     
     var body: some View {
         NavigationStack {
-            List{
-                ForEach(MockData.frameworks) { framework in
-                    NavigationLink(destination: FrameworkDetailView(framework: framework, isShowingDetailView: $viewModel.isShowingDetailView)){
-                        FrameworkTitleView(framework: framework)
+            ScrollView {
+                LazyVGrid(columns: viewModel.columns) {
+                    ForEach(MockData.frameworks) { framework in
+                        NavigationLink(value: framework) {
+                            FrameworkTitleView(framework: framework)
                         }
+//                            .onTapGesture {
+//                                viewModel.selectedFramework = framework
+//                            }
                     }
                 }
+            }
             .navigationTitle("🍎 Frameworks")
+//            .sheet(isPresented: $viewModel.isShowingDetailView){
+//                FrameworkDetailView(framework: viewModel.selectedFramework!, isShowingDetailView: $viewModel.isShowingDetailView)
+//            }
+            .navigationDestination(for: Framework.self) { framework in
+                FrameworkDetailView(framework: framework)
+            }
         }
-        .accentColor(Color(.label))
     }
 }
 
